@@ -1,0 +1,45 @@
+# Waveshare ESP32-P4-Pico (ESP32-P4NRW32). Board settings from p4-camera,
+# known good on this hardware.
+CONFIG_IDF_TARGET="esp32p4"
+# Our P4-Pico is chip revision v1.3. IDF 5.5 defaults to v3.1 minimum and
+# esptool then refuses the board.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_100=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_SPIRAM_SPEED_200M=y
+
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_360=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=15
+
+# Console on UART0 (CH343 behind the USB-C), 2 Mbaud. The high speed OTG port
+# carries video only.
+CONFIG_ESP_CONSOLE_UART_CUSTOM=y
+CONFIG_ESP_CONSOLE_UART_CUSTOM_NUM_0=y
+CONFIG_ESP_CONSOLE_UART_TX_GPIO=37
+CONFIG_ESP_CONSOLE_UART_RX_GPIO=38
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=2000000
+
+# Nothing to flash or SD: no core dump, no log storage.
+CONFIG_ESP_COREDUMP_ENABLE_TO_NONE=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+# Info level pushes the bootloader 0x100 past its 0x6000 slot.
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+
+# Two app slots: firmware updates over the high speed link, no cable swap.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Capture ISR and its callback stay runnable while flash cache is off.
+CONFIG_PARLIO_RX_ISR_CACHE_SAFE=y
+
+# Whole firmware at -O2: TinyUSB and FreeRTOS sit in the per-transfer path.
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
